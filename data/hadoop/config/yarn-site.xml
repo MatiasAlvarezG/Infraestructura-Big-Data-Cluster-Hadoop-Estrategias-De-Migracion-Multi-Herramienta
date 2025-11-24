@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License. See accompanying LICENSE file.
+-->
+
+<configuration>
+
+    <property>
+        <name>yarn.nodemanager.aux-services</name>
+        <value>mapreduce_shuffle</value>
+        <description> Habilita el servicio de shuffle para MapReduce, permitiendo transferir datos entre fases Map y Reduce. </description>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.hostname</name>
+        <value>resourcemanager</value>
+        <description> Todos los nodos del cluster saben que conectarse a resourcemanager para gestión de recursos. </description>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.address</name>
+        <value>resourcemanager:8032</value>
+        <description> Los clientes (jobs, aplicaciones) se conectan aquí para enviar trabajos. </description>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.scheduler.address</name>
+        <value>resourcemanager:8030</value>
+        <description> Los NodeManagers consultan aquí para obtener asignaciones de contenedores. </description>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.resource-tracker.address</name>
+        <value>resourcemanager:8031</value>
+        <description> Los NodeManagers reportan sus recursos disponibles aquí. </description>
+    </property>
+
+    <property>
+        <name>yarn.nodemanager.resource.memory-mb</name>
+        <value>8192</value>
+        <description> Cada NodeManager puede asignar hasta 8GB total para contenedores YARN. </description>
+    </property>
+
+    <property>
+        <name>yarn.admin.acl</name>
+        <value>*</value> 
+        <description> Permite a cualquier usuario realizar operaciones administrativas. </description>
+    </property>
+
+    <property>
+        <name>yarn.resourcemanager.webapp.address</name>
+        <value>resourcemanager:8088</value>
+        <description> La UI web está disponible en http://resourcemanager:8088 para monitoreo. </description>
+    </property>
+
+</configuration>

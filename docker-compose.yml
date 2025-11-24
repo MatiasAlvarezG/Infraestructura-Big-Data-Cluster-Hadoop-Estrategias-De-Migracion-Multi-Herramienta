@@ -1,0 +1,252 @@
+x-hadoop-default-environment: &hadoop-default-environment
+  HDFS_NAMENODE_USER: hadoop
+  HDFS_DATANODE_USER: hadoop
+  HDFS_SECONDARYNAMENODE_USER: hadoop
+
+services:
+
+  postgres_proyecto_migracion_matias_alvarez:
+    image: postgres:17.5
+    container_name: postgres_proyecto_migracion_matias_alvarez 
+    hostname: postgres
+    environment:
+      POSTGRES_DB: metastore
+      POSTGRES_USER: hiveuser
+      POSTGRES_PASSWORD: hivepassword
+    volumes:
+      - hive_metastore_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  pgadmin_proyecto_migracion_matias_alvarez:
+    image: dpage/pgadmin4:9
+    container_name: pgadmin_proyecto_migracion_matias_alvarez
+    hostname: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: matias_alvarez@dataengineer.com
+      PGADMIN_DEFAULT_PASSWORD: pgadmin
+    ports:
+      - "8081:80"
+    depends_on:
+      - postgres_proyecto_migracion_matias_alvarez
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  namenode_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: namenode_proyecto_migracion_matias_alvarez
+    hostname: namenode
+    environment:
+      CLUSTER_NAME: hadoop-cluster
+      HDFS_NAMENODE_USER: root
+      HADOOP_SSH_OPTS: "-o StrictHostKeyChecking=no"
+      <<: *hadoop-default-environment
+    volumes:
+      - namenode_data:/usr/local/hadoop/hadoopdata/hdfs/namenode
+    ports:
+      - "9870:9870"
+      - "9000:9000" 
+      - "50070:50070" 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  datanode_proyecto_migracion_matias_alvarez_1:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: datanode_proyecto_migracion_matias_alvarez_1
+    hostname: datanode_1 
+    environment:
+      <<: *hadoop-default-environment
+    volumes:
+      - datanode_1_data:/usr/local/hadoop/hadoopdata/hdfs/datanode
+    ports:
+      - "9864:9864" 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  datanode_proyecto_migracion_matias_alvarez_2:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: datanode_proyecto_migracion_matias_alvarez_2
+    hostname: datanode_2
+    environment:
+      <<: *hadoop-default-environment
+    volumes:
+      - datanode_2_data:/usr/local/hadoop/hadoopdata/hdfs/datanode
+    ports:
+      - "9865:9864" 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  datanode_proyecto_migracion_matias_alvarez_3:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: datanode_proyecto_migracion_matias_alvarez_3
+    hostname: datanode_3
+    environment:
+      <<: *hadoop-default-environment
+    volumes:
+      - datanode_3_data:/usr/local/hadoop/hadoopdata/hdfs/datanode
+    ports:
+      - "9866:9864" 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  resourcemanager_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: resourcemanager_proyecto_migracion_matias_alvarez
+    hostname: resourcemanager
+    environment:
+      HDFS_NAMENODE_USER: hadoop
+      HDFS_DATANODE_USER: hadoop
+      YARN_RESOURCEMANAGER: "true"
+      YARN_RESOURCEMANAGER_HOST: localhost
+      YARN_RESOURCEMANAGER_PORT: "8032"
+      YARN_RESOURCE_MANAGER_WEB_PORT: "8088"
+    volumes:
+      - resourcemanager_data:/usr/local/hadoop/yarn/logs
+    depends_on:
+      - namenode_proyecto_migracion_matias_alvarez 
+    ports:
+      - "8030:8030"
+      - "8031:8031"
+      - "8032:8032"
+      - "8088:8088"  
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  nodemanager_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hadoop/Dockerfile
+    container_name: nodemanager_proyecto_migracion_matias_alvarez 
+    hostname: nodemanager
+    environment:
+      HDFS_NAMENODE_USER: hadoop
+      HDFS_DATANODE_USER: hadoop
+      YARN_NODEMANAGER: "true"
+      YARN_RESOURCE_MANAGER_HOST: resourcemanager
+      YARN_NODE_MANAGER_PORT: "8042"
+    volumes:
+      - nodemanager_data:/usr/local/hadoop/yarn/local
+    depends_on:
+      - resourcemanager_proyecto_migracion_matias_alvarez 
+    ports:
+      - "8042:8042" 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  hive_server_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/hive/Dockerfile
+    container_name: hive_server_proyecto_migracion_matias_alvarez
+    hostname: hive 
+    environment:
+      POSTGRES_HOST: postgres
+      HIVE_CONF_DIR: /usr/local/hive/conf
+    volumes:
+      - hive_logs:/usr/local/hive/logs
+      - hive_warehouse:/user/hive/warehouse
+    depends_on:
+      - postgres_proyecto_migracion_matias_alvarez 
+      - namenode_proyecto_migracion_matias_alvarez  
+      - datanode_proyecto_migracion_matias_alvarez_1 
+    ports:
+      - "10000:10000"  
+      - "10002:10002"  
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  sqoop_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/sqoop/Dockerfile
+    container_name: sqoop_proyecto_migracion_matias_alvarez
+    hostname: sqoop
+    depends_on:
+      - namenode_proyecto_migracion_matias_alvarez 
+      - resourcemanager_proyecto_migracion_matias_alvarez 
+      - hive_server_proyecto_migracion_matias_alvarez 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+    ports:
+      - "12000:12000"
+
+  hue_proyecto_migracion_matias_alvarez:
+    image: gethue/hue:4.11.0
+    container_name: hue_proyecto_migracion_matias_alvarez 
+    hostname: hue
+    environment:
+      HUE_CONF_DIR: /usr/share/hue/desktop/conf
+      HUE_IGNORE_PASSWORD_SCRIPT_ERRORS: "true"
+    volumes:
+      - ./data/hue/config/:/usr/share/hue/desktop/conf/
+    ports:
+      - "8888:8888"
+    depends_on:
+      - hive_server_proyecto_migracion_matias_alvarez 
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  sql_server_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: ./dockerfiles/sql_server/Dockerfile
+    container_name: sql_server_proyecto_migracion_matias_alvarez
+    hostname: sql_server
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Sqlserver2024)"
+      MSSQL_PID: "Express"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+  nifi_proyecto_migracion_matias_alvarez:
+    build:
+      context: .
+      dockerfile: dockerfiles/nifi/Dockerfile
+    container_name: nifi_proyecto_migracion_matias_alvarez
+    hostname: nifi
+    ports:
+      - "8080:8080"
+    environment:
+      NIFI_WEB_HTTP_PORT: "8080"   
+      SINGLE_USER_CREDENTIALS_USERNAME: "nifi"
+      SINGLE_USER_CREDENTIALS_PASSWORD: "nifinifinifi"
+      NIFI_JVM_HEAP_INIT: "4g"  
+      NIFI_JVM_HEAP_MAX: "8g"  
+    volumes:
+      - nifi_data:/opt/nifi/nifi-current
+    networks:
+      - net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez
+
+volumes:
+  namenode_data:
+  datanode_1_data:
+  datanode_2_data:
+  datanode_3_data:
+  nodemanager_data:
+  resourcemanager_data:
+  hive_logs:
+  hive_metastore_db:
+  hive_warehouse:
+  sqlserver_data:
+  nifi_data:
+
+networks:
+  net_proyecto_ecosistema_hadoop_y_migracion_matias_alvarez:
+    driver: bridge

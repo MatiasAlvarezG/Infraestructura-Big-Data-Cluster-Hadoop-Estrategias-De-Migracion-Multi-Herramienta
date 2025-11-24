@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License. See accompanying LICENSE file.
+-->
+
+<!-- Put site-specific property overrides in this file. -->
+
+<configuration>
+   <property>
+      <name>yarn.app.mapreduce.am.env</name>
+      <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
+      <description>Establece la variable de entorno HADOOP_MAPRED_HOME para el Application Master de MapReduce, asegurando que encuentre las bibliotecas y configuraciones necesarias durante la ejecución en YARN.</description>
+   </property>
+   
+   <property>
+      <name>mapreduce.map.env</name>
+      <value>HADOOP_MAPRED_HOME=$HADOOP_HOME</value>
+      <description>Configura las variables de entorno para los contenedores que ejecutan tareas Map, garantizando que tengan acceso a las dependencias de MapReduce durante el procesamiento distribuido.</description>
+   </property>
+
+   <property>
+      <name>mapreduce.map.memory.mb</name>
+      <value>4096</value>
+      <description>Define la memoria máxima asignada para cada contenedor de tarea Map. Controla la cantidad de memoria física que YARN asigna para la ejecución de operaciones de mapeo.</description>
+   </property>
+   
+   <property>
+      <name>mapreduce.reduce.memory.mb</name>
+      <value>8192</value>
+      <description>Especifica la memoria máxima para cada contenedor de tarea Reduce (8GB). Las tareas Reduce típicamente requieren más memoria debido a operaciones de shuffling y sorting de datos.</description>
+   </property>
+
+   <property>
+      <name>mapreduce.framework.name</name>
+      <value>yarn</value>
+      <description>Indica que MapReduce debe ejecutarse en el framework YARN en lugar del modo clásico. Habilita la ejecución distribuida y gestión de recursos a través del ResourceManager de YARN.</description>
+    </property>
+    
+    <property>
+      <name>mapreduce.admin.user.env</name>
+      <value>HADOOP_MAPRED_HOME=$HADOOP_COMMON_HOME</value>
+      <description>Configura el entorno para usuarios administrativos de MapReduce, asegurando que las variables de entorno apunten a las ubicaciones correctas de las bibliotecas comunes de Hadoop.</description>
+    </property>
+    
+    <property>
+      <name>yarn.app.mapreduce.am.env</name>
+      <value>HADOOP_MAPRED_HOME=$HADOOP_COMMON_HOME</value>
+      <description>Establece las variables de entorno específicas para el Application Master de MapReduce en YARN, garantizando acceso a las bibliotecas comunes necesarias para la coordinación de tareas.</description>
+    </property>
+
+</configuration>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+
+
+<configuration>
+    <property>
+        <name>hive.server2.thrift.bind.host</name>
+        <value>0.0.0.0</value>
+        <description>Configura HiveServer2 para escuchar en todas las interfaces de red, permitiendo conexiones desde cualquier host del cluster.</description>
+    </property>
+
+    <property>
+        <name>hive.server2.thrift.port</name>
+        <value>10000</value>
+        <description>Establece el puerto donde HiveServer2 acepta conexiones JDBC/ODBC de clientes como beeline, HUE y aplicaciones personalizadas.</description>
+    </property>
+
+    <property>
+        <name>javax.jdo.option.ConnectionURL</name>
+        <value>jdbc:postgresql://postgres:5432/metastore</value>
+        <description>Define la URL de conexión JDBC para el metastore de Hive en PostgreSQL. Especifica el host 'postgres', puerto 5432 y base de datos 'metastore'.</description>
+    </property>
+
+    <property>
+        <name>javax.jdo.option.ConnectionDriverName</name>
+        <value>org.postgresql.Driver</value>
+        <description>Especifica el controlador JDBC para PostgreSQL que Hive utilizará para conectarse al metastore.</description>
+    </property>
+
+    <property>
+        <name>javax.jdo.option.ConnectionUserName</name>
+        <value>hiveuser</value>
+        <description>Usuario de PostgreSQL con permisos para acceder y modificar la base de datos del metastore.</description>
+    </property>
+
+    <property>
+        <name>javax.jdo.option.ConnectionPassword</name>
+        <value>hivepassword</value>
+        <description>Contraseña del usuario de PostgreSQL para autenticación en el metastore.</description>
+    </property>
+
+    <property>
+        <name>datanucleus.autoCreateSchema</name>
+        <value>false</value>
+        <description>Desactiva la creación automática del esquema de base de datos. El esquema debe crearse manualmente antes del primer uso.</description>
+    </property>
+
+    <property>
+        <name>hive.metastore.schema.verification</name>
+        <value>true</value>
+        <description>Habilita la verificación del esquema del metastore al iniciar, asegurando compatibilidad entre versiones.</description>
+    </property>
+
+    <property>
+        <name>hive.metastore.warehouse.dir</name>
+        <value>hdfs://namenode:9000/user/hive/warehouse</value>
+        <description>Define la ubicación en HDFS donde Hive almacenará los datos de las tablas. Apunta al NameNode del cluster.</description>
+    </property>
+
+    <property>
+        <name>hive.server2.enable.doAs</name>
+        <value>true</value>
+        <description>Habilita la suplantación de usuarios, permitiendo que Hive ejecute operaciones en nombre del usuario que realiza la consulta.</description>
+    </property>
+
+    <property>
+        <name>hive.metastore.schema.verification.record.version</name>
+        <value>true</value>
+    </property>
+
+</configuration>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License. See accompanying LICENSE file.
+-->
+
+<!-- Put site-specific property overrides in this file. -->
+
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>3</value>
+        <description>Establece el factor de replicación por defecto para los bloques de datos en HDFS. Un valor de 3 significa que cada bloque se almacena en 3 DataNodes diferentes, proporcionando tolerancia a fallos y alta disponibilidad.</description>
+    </property>
+    
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///usr/local/hadoop/hadoopdata/hdfs/namenode</value>
+        <description>Define el directorio local donde el NameNode almacena los metadatos del sistema de archivos (imagen FS y edit logs). Contiene información crítica sobre la estructura del filesystem HDFS.</description>
+    </property>
+    
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///usr/local/hadoop/hadoopdata/hdfs/datanode</value>
+        <description>Especifica el directorio local donde los DataNodes almacenan los bloques de datos reales. Cada DataNode guarda aquí los bloques asignados por el NameNode.</description>
+    </property>
+
+    <property>
+        <name>dfs.namenode.datanode.registration.ip-hostname-check</name>
+        <value>false</value>
+        <description>Desactiva la verificación estricta de coincidencia entre IP y hostname durante el registro de DataNodes. Esencial en entornos Docker donde los contenedores tienen IPs dinámicas y resolución DNS interna.</description>
+    </property>
+
+    <property>
+        <name>dfs.webhdfs.enabled</name>
+        <value>true</value>
+        <description>Habilita WebHDFS, la API REST HTTP para operaciones HDFS. Permite acceso via HTTP/HTTPS a los datos, necesario para herramientas como HUE, NiFi y clientes REST.</description>
+    </property>
+</configuration>

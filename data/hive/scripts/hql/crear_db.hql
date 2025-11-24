@@ -1,0 +1,7 @@
+CREATE DATABASE proyecto_matias_alvarez_sqoop_to_hive;
+
+CREATE DATABASE proyecto_matias_alvarez_bcp_to_hive;
+
+CREATE DATABASE proyecto_matias_alvarez_py_to_hive;
+
+CREATE DATABASE proyecto_matias_alvarez_nifi_to_hive;

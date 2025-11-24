@@ -1,0 +1,120 @@
+######################################################################################################################
+# Esta configuración es una forma fácil para controlar ciertos aspectos al utilizar el script ejecutar_proyecto.sh   #
+# También provee otros datos.                                                                                        #
+# Permite saber si los servicios ya fueron creados e iniciados, la configuración no es actualizada si se interactua  #
+# fuera del script. Se recomienda no tocar las configuraciones.                                                      #
+# En caso de cambiar los nombre de los contenedores debe actualizarse en [[SERVICES-NAMES]]                          #
+######################################################################################################################
+[[CONF]]
+# Marca si el servicio ya fue construido. Solo se acepta 0 y 1.
+BUILD=0
+
+# Marca si se crearon y cargaron las configuraciones de los servicios. Solo se acepta 0 y 1.
+HADOOP_CONF_INIT=0
+HIVE_CONF_INIT=0
+SQOOP_CONF_INIT=0
+NIFI_CONF_INIT=0
+MSSQL_CONF_INIT=0
+
+# Determina si debe mostrarse el nombre de los servicios al momento de ejecutarse el script.
+# Util para saber que nombre de contenedores se estan utilizando.
+MOSTRAR_NOMBRE_SERVICIOS=0
+
+[[MIGRATES]]
+# Marca si algún servicio ya generó la migración. Solo se acepta 0 y 1.
+SQOOP_MIGRATE=0
+NIFI_MIGRATE=0
+BASH_MIGRATE=0
+PYTHON_MIGRATE=0
+
+[[DIRS]]
+DIR_DATA=data/
+DIR_DATA_NIFI=data/nifi
+DIR_DATA_SQOOP=data/sqoop
+DIR_DATA_HADOOP=data/hadoop
+DIR_DATA_HIVE=data/hive
+DIR_DATA_PYTHON=data/others/python
+DIR_DATA_BASH=data/others/bash
+
+[[FILES]]
+FILE_BIN_HIVE=data/hive/bin/apache-hive-3.1.3-bin.tar.gz
+FILE_BIN_HADOOP=data/hadoop/bin/hadoop-3.4.1.tar.gz
+
+[[DB-NAMES]]
+DB_MSSQL=proyecto_matias_alvarez
+DB_HIVE_SQOOP=proyecto_matias_alvarez_sqoop_to_hive
+DB_HIVE_NIFI=proyecto_matias_alvarez_nifi_to_hive
+DB_HIVE_BCP=proyecto_matias_alvarez_bcp_to_hive
+DB_HIVE_PY=proyecto_matias_alvarez_py_to_hive
+
+##
+# En caso de querer agregar mas namenode/datanode debe:
+# 1) Agregar su correspondiente servicio para cada namenode/datanode en docker-compose.yml.
+# 	IMPORTANTE: Debe agregar al final el valor numerico ascendente de cada nodo (de menor a mayor) 
+#		    Por ejemplo:
+#		    namenode_proyecto_migrate_1 (como nombre de servicio)
+#		    namenode_proyecto_migrate_1 (como nombre de contenedor)
+#		    namenode_1 (como nombre de host)
+#
+#		    namenode_proyecto_migrate_2 (como nombre de servicio)
+#		    namenode_proyecto_migrate_2 (como nombre de contenedor)
+#		    namenode_2 (como nombre de host)
+#
+#		   Actualmente como es solo un namenode se mantiene como "namenode_proyecto_migrate" (sin sufijo)
+# 2) El valor MAX_{NOMBRE_SERVICIO}={VALOR_ENTERO} en [[HADOOP-CONF]]. Por defecto es 1.
+#
+# IMPORTANTE: En este apartado no ponga el valor del número de nodo. Por ejemplo: namenode_proyecto_migrate_1 
+# A EXCEPCION QUE SU DOCKER-COMPOSE.YML tenga como nombre del contendor "namenode_proyecto_migrate_1"
+# El script del proyecto se encarga de iniciar los distintos nodos de cada servicio.
+# Puede que siga existiendo variables como NAME_SERV_DATANODE_{num_nodo} esto esta despreciado y se eliminará
+##
+[[SERVICES-NAMES]]
+NAME_SERV_NAMENODE=namenode_proyecto_migracion_matias_alvarez
+NAME_SERV_DATANODE=datanode_proyecto_migracion_matias_alvarez
+NAME_SERV_DATANODE_1=datanode_proyecto_migracion_matias_alvarez_1
+NAME_SERV_DATANODE_2=datanode_proyecto_migracion_matias_alvarez_2
+NAME_SERV_DATANODE_3=datanode_proyecto_migracion_matias_alvarez_3
+NAME_SERV_RESOURCE_MANAGER=resourcemanager_proyecto_migracion_matias_alvarez
+NAME_SERV_NODE_MANAGER=nodemanager_proyecto_migracion_matias_alvarez
+NAME_SERV_MSSQL=sql_server_proyecto_migracion_matias_alvarez
+NAME_SERV_HIVE=hive_server_proyecto_migracion_matias_alvarez
+NAME_SERV_NIFI=nifi_proyecto_migracion_matias_alvarez
+NAME_SERV_SQOOP=sqoop_proyecto_migracion_matias_alvarez
+NAME_SERV_POSTGRES=postgres_proyecto_migracion_matias_alvarez
+NAME_SERV_HUE=hue_proyecto_migracion_matias_alvarez
+NAME_SERV_PGADMIN4=pgadmin_proyecto_migracion_matias_alvarez
+
+
+[[SERVICES-HOSTS]]
+NAME_HOST_NAMENODE=namenode
+NAME_HOST_DATANODE_1=datanode_1
+NAME_HOST_DATANODE_2=datanode_2
+NAME_HOST_DATANODE_3=datanode_3
+NAME_HOST_RESOURCE_MANAGER=resourcemanager
+NAME_HOST_NODE_MANAGER=nodemanager
+NAME_HOST_MSSQL=sql_server
+NAME_HOST_HIVE=hive
+NAME_HOST_NIFI=nifi
+NAME_HOST_SQOOP=sqoop
+NAME_HOST_POSTGRES=postgres
+NAME_HOST_HUE=hue
+NAME_HOST_PGADMIN4=pgadmin
+
+
+[[HADOOP-CONF]]
+VERSION_HADOOP=3.4.1
+MAX_NAMENODES=1
+MAX_DATANODES=3
+MAX_RESOURCE_MANAGER=1
+MAX_NODE_MANAGER=1
+REPLICS=3
+
+[[UTILS]]
+MAX_TRY_LOAD_TEMPLATE_NIFI=3
+
+[[PROJECT]]
+AUTOR=MATIAS_ALVAREZ
+GITHUB=matiasalvarezg
+PROJECT_NAME="Implementación De Un Ecosistema Hadoop y Estrategias De Migración [Hadoop3-Hive-Sqoop-NiFi-Mssql-Hue-Bash]"
+
+
